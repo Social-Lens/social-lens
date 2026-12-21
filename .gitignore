@@ -1,0 +1,22 @@
+# Local game recordings and generated outputs; retain these files on disk.
+/experiment/data/
+/analysis/out/
+
+# Dependencies, caches, and local credentials.
+node_modules/
+.env
+.env.*
+!.env.example
+.claude/
+.codex/
+.gemini/
+*.pem
+*.key
+*.log
+*.tmp
+__pycache__/
+*.py[cod]
+.venv/
+coverage/
+.DS_Store
+Thumbs.db

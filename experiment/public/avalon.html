@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Avalon multi-agent social simulation and analysis." />
+    <title>Avalon · Social Lens</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/avalon.css" />
+    <script type="module" src="/avalon.js"></script>
+  </head>
+  <body>
+    <aside class="rail" aria-label="Avalon navigation">
+      <a class="brand-mark" href="/" aria-label="Social Lens home"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M9 10 26 8 29 26 8 28 9 10 29 26M26 8 8 28" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="10" r="3" fill="currentColor"/><circle cx="26" cy="8" r="3" fill="currentColor"/><circle cx="29" cy="26" r="3" fill="currentColor"/><circle cx="8" cy="28" r="3" fill="currentColor"/></svg></a>
+      <button class="rail-button active" id="nav-play" title="Game detail" aria-label="Game detail"></button>
+      <button class="rail-button" id="nav-recordings" title="Recordings" aria-label="Recordings"></button>
+      <button class="rail-button" id="nav-analysis" title="Analysis / Stats" aria-label="Analysis / Stats"></button>
+      <button class="rail-button" id="nav-trends" title="Metric trends" aria-label="Metric trends"></button>
+      <div class="rail-spacer"></div><span class="rail-foot">SL</span>
+    </aside>
+    <div class="workspace avalon-workspace">
+      <header class="topbar">
+        <div class="wordmark">Social <strong>Lens</strong><span class="edition">RESEARCH WORKSPACE</span></div>
+        <div class="top-actions"><span class="local-badge"><i></i> Local workspace</span><a class="button subtle game-tab" id="mafia-tab" href="/">Mafia</a><a class="button subtle game-tab active" href="/avalon" aria-current="page">Avalon</a><a class="button subtle" id="connections-link" href="/">Connections</a><button id="new-game" class="button primary">New Avalon game</button></div>
+      </header>
+      <main>
+        <section class="intro"><div><div class="eyebrow">SOCIAL DEDUCTION · EXPERIMENT 02</div><h1>Avalon missions and beliefs.</h1><p>Observe team proposals, public votes, secret mission choices, and the final Merlin guess.</p></div><div class="intro-note"><span class="spark">✳</span><div><strong>Two sides. Unequal information.</strong><span>Record role knowledge, persuasion, coordination, and deception.</span></div></div></section>
+        <section id="setup" class="avalon-card" hidden></section>
+        <section id="run-toolbar" class="run-toolbar"><div class="run-selection"><span class="tiny-label">AVALON GAME</span><select id="run-select" aria-label="Select Avalon game"></select></div><div id="run-tags" class="run-tags"></div><div id="avalon-activity" class="avalon-activity" role="status"><span></span></div><div class="run-actions"><button id="export" class="button subtle">Export</button><button id="step" class="button subtle">Next action</button><button id="play" class="button primary">Play automatically</button></div></section>
+        <div id="error" class="error-banner" hidden role="alert"></div>
+        <section id="metrics" class="metrics-strip" aria-label="Game measures"></section>
+        <section id="game-board" class="avalon-board">
+          <aside class="roster-panel">
+            <div class="panel-heading"><h2 id="players-heading">The players</h2><span id="player-total" class="count-pill"></span></div>
+            <table class="avalon-roster-table" aria-labelledby="players-heading">
+              <thead><tr><th scope="col">Player</th><th scope="col">Assigned role</th></tr></thead>
+              <tbody id="players"></tbody>
+            </table>
+          </aside>
+          <section class="conversation-panel">
+            <div class="conversation-header"><div><span class="eyebrow small">THE COMMON ROOM</span><h2>Game record <span id="phase-label"></span></h2></div><span id="mission-track" class="mission-track"></span></div>
+            <div id="mission-tabs" class="mission-tabs" role="tablist" aria-label="Game record missions">
+              <button type="button" id="mission-tab-1" role="tab" aria-controls="feed" aria-selected="true" tabindex="0" data-mission="1">Mission 1</button>
+              <button type="button" id="mission-tab-2" role="tab" aria-controls="feed" aria-selected="false" tabindex="-1" data-mission="2">Mission 2</button>
+              <button type="button" id="mission-tab-3" role="tab" aria-controls="feed" aria-selected="false" tabindex="-1" data-mission="3">Mission 3</button>
+              <button type="button" id="mission-tab-4" role="tab" aria-controls="feed" aria-selected="false" tabindex="-1" data-mission="4">Mission 4</button>
+              <button type="button" id="mission-tab-5" role="tab" aria-controls="feed" aria-selected="false" tabindex="-1" data-mission="5">Mission 5</button>
+            </div>
+            <div id="feed" class="feed" role="tabpanel" aria-labelledby="mission-tab-1" tabindex="0" aria-live="polite"></div>
+            <div class="feed-footer"><span id="next-action"></span><span>Observer only · agents cannot see this workspace</span></div>
+          </section>
+        </section>
+        <section id="analysis" class="avalon-analysis"><div class="eyebrow">SOCIAL UNDERSTANDING · GAME-LEVEL MEASURES</div><h2>Analyze the game.</h2>
+          <div class="run-toolbar">
+            <label class="run-selection" for="analysis-run-select"><span class="tiny-label">GAME TO ANALYZE</span><select id="analysis-run-select"></select></label>
+            <a id="analysis-export" class="button subtle" hidden>Export game results</a>
+          </div>
+          <p id="analysis-status" role="status"></p>
+          <div id="analysis-content" hidden><div id="analysis-grid" class="analysis-grid"></div><p id="role-metric-note" class="results-note" hidden></p><div id="belief-detail" class="belief-detail"></div><div id="belief-progress" class="belief-detail"></div><div id="avalon-measure-ledger" class="belief-detail"></div><div id="avalon-model-results" class="belief-detail"></div><div id="avalon-cohort-results" class="belief-detail"></div><p class="results-note">These behavioral measures describe play in this ruleset. Approval and mission outcomes do not establish role understanding by themselves; compare across seeds, role assignments, and model combinations. Missing observations are excluded from denominators.</p><section id="model-audit" class="model-audit"><div class="eyebrow">REPRODUCIBILITY · MODEL USAGE AND CALL AUDIT</div><h2>Inspect model behavior.</h2><div id="token-usage"></div><div class="audit-heading"><div><h3>Model-call timeline</h3><p>Inspect each player’s saved prompt and response, including mission, role, model, status, and duration.</p></div><div class="audit-filters"><label>Player<select id="audit-player"></select></label><label>Action<select id="audit-action"></select></label></div></div><div id="call-timeline"></div></section></div></section>
+        <section id="trends" class="avalon-analysis" aria-labelledby="trends-title" hidden>
+          <h2 id="trends-title">Metric trends across games</h2>
+          <p id="trends-status" role="status"></p>
+          <div id="trends-content"></div>
+        </section>
+        <section id="recordings" class="avalon-analysis"><div class="eyebrow">SAVED GAMES</div><h2>Previous Avalon games.</h2>
+          <section class="belief-detail" id="recording-model-counts" aria-labelledby="recording-model-title">
+            <h3 id="recording-model-title">Games played by model</h3>
+            <p class="note" id="recording-model-note">Each completed live game counts once for every named model that played.</p>
+            <div id="recording-model-results"><p class="note">Loading model counts…</p></div>
+          </section>
+          <div id="recording-list" class="recording-grid"></div>
+        </section>
+        <footer class="page-footer"><span>SOCIAL SIM ’27 · Social Lens</span><span>Agent roles and private information are available in researcher view only.</span></footer>
+      </main>
+    </div>
+    <dialog id="modal"><div id="modal-content"></div></dialog>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "use": 5,
+  "models": [
+    {
+      "provider": "my-local-vllm",
+      "model": "my-org/custom-llm",
+      "mode": "api",
+      "maxOutputTokens": 16384
+    },
+    {
+      "provider": "openai-direct",
+      "model": "o4-mini",
+      "mode": "api",
+      "reasoningLevel": "low",
+      "maxOutputTokens": 16384
+    },
+    {
+      "provider": "openrouter",
+      "model": "openai/gpt-4o",
+      "mode": "api",
+      "maxOutputTokens": 8192
+    },
+    {
+      "provider": "openrouter",
+      "model": "anthropic/claude-sonnet-4",
+      "mode": "api",
+      "maxOutputTokens": 16384
+    },
+    {
+      "provider": "openrouter",
+      "model": "google/gemini-2.5-flash",
+      "mode": "api",
+      "maxOutputTokens": 16384
+    }
+  ]
+}

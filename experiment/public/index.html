@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Social Lens: a local workspace for social deduction experiments, agent self-reports, and outside judgments."
+    />
+    <title>Social Lens</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <aside class="rail" aria-label="Workspace navigation">
+      <a class="brand-mark" href="/" aria-label="Social Lens home"
+        ><svg viewBox="0 0 36 36" fill="none">
+          <path
+            d="M9 10 26 8 29 26 8 28 9 10 29 26M26 8 8 28"
+            stroke="currentColor"
+            stroke-width="1.4"
+          />
+          <circle cx="9" cy="10" r="3" fill="currentColor" />
+          <circle cx="26" cy="8" r="3" fill="currentColor" />
+          <circle cx="29" cy="26" r="3" fill="currentColor" />
+          <circle cx="8" cy="28" r="3" fill="currentColor" /></svg
+      ></a>
+      <button class="rail-button active" id="nav-observe" title="Game detail" aria-label="Game detail"></button>
+      <button class="rail-button" id="nav-recordings" title="Recordings" aria-label="Recordings"></button>
+      <button class="rail-button" id="nav-compare" title="Analysis / Stats" aria-label="Analysis / Stats"></button>
+      <div class="rail-spacer"></div>
+      <span class="rail-foot">SL</span>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="wordmark"
+          >Social <strong>Lens</strong><span class="edition">RESEARCH WORKSPACE</span></div
+        >
+        <div class="top-actions">
+          <span class="local-badge"><i></i> Local workspace</span>
+          <a class="button subtle game-tab active" href="/" aria-current="page">Mafia</a>
+          <a class="button subtle game-tab" href="/avalon">Avalon</a>
+          <button class="button subtle" id="connections-button"></button>
+          <button class="button primary" id="new-button"></button>
+        </div>
+      </header>
+      <main>
+        <section class="intro" hidden>
+          <div
+            ><div class="eyebrow">SOCIAL DEDUCTION · EXPERIMENT 01</div
+            ><h1>Mafia games and surveys.</h1
+            ><p>Read messages, actions and private surveys.</p></div
+          >
+          <div class="intro-note"
+            ><span class="spark">✳</span
+            ><div
+              ><strong>Public and private game records.</strong
+              ><span>Public dialogue, private self-reports, independent judgments.</span></div
+            ></div
+          >
+        </section>
+        <section class="run-toolbar" aria-label="Experiment controls">
+          <div class="run-selection"
+            ><span class="tiny-label">EXPERIMENT</span
+            ><select id="run-select" aria-label="Select experiment run"></select
+          ></div>
+          <div class="run-context"><div id="run-state-summary" class="run-state-summary"></div><details class="run-settings"><summary>Run settings</summary><div class="run-tags" id="run-tags"></div></details></div>
+          <div class="run-actions"
+            ><button class="button subtle" id="export-button"></button
+            ><button class="button subtle" id="replay-button"></button
+            ><button class="button subtle" id="step-button"></button
+            ><button class="button primary" id="play-button"></button
+          ></div>
+        </section>
+        <div id="batch-execution" class="batch-execution" hidden aria-live="polite"></div>
+        <div id="run-error" class="error-banner" hidden role="alert"></div>
+        <section
+          id="replay-controls"
+          class="replay-controls"
+          aria-label="Recording playback"
+          hidden
+        >
+          <div class="replay-heading"
+            ><div
+              ><span class="eyebrow small">RECORDED PLAYBACK · NO MODEL CALLS</span
+              ><div id="replay-label" class="replay-label"></div></div
+            ><div class="inline-actions"
+              ><button id="replay-request" class="text-button">Inspect last call</button
+              ><button id="replay-exit" class="text-button">Exit replay</button></div
+            ></div
+          >
+          <div class="replay-transport"
+            ><button id="replay-back" class="button subtle" aria-label="Previous recorded action"
+              >←</button
+            ><button id="replay-play" class="button primary">Play replay</button
+            ><button id="replay-next" class="button subtle" aria-label="Next recorded action"
+              >→</button
+            ><input
+              id="replay-position"
+              type="range"
+              min="0"
+              max="1"
+              value="0"
+              aria-label="Replay position"
+            /><select id="replay-speed" aria-label="Replay speed"
+              ><option value="0.5">0.5 steps/s</option
+              ><option value="1">1 step/s</option
+              ><option value="2">2 steps/s</option
+              ><option value="4">4 steps/s</option></select
+            ></div
+          >
+          <div class="replay-bottom"
+            ><span id="replay-progress"></span
+            ><select id="replay-jump" aria-label="Jump to recorded phase"></select
+            ><span>Private perspectives follow the playhead.</span></div
+          >
+        </section>
+        <section class="metrics-strip" id="metrics-strip" aria-label="Run summary"></section>
+        <section class="observatory" id="observatory">
+          <aside class="roster-panel">
+            <div class="panel-heading"
+              ><h2>The players</h2><span id="living-count" class="count-pill">9</span></div
+            >
+            <div class="player-target-controls" aria-label="Player button destination">
+              <button id="target-conversation" class="button subtle" aria-pressed="true">Conversation</button>
+              <button id="target-analysis" class="button subtle" aria-pressed="false">Analysis</button>
+              <span class="roster-caption" aria-live="polite">Player buttons jump to the next message.</span>
+            </div>
+            <div id="roster" class="roster"></div>
+            <div class="roster-bottom"
+              ><div class="legend"
+                ><span><i class="dot town"></i> Town</span
+                ><span><i class="dot mafia"></i> Mafia</span
+                ><span><i class="dot detective"></i> Police</span
+                ><span><i class="dot doctor"></i> Doctor</span></div
+              ><p>Roles appear in researcher view only.</p></div
+            >
+          </aside>
+          <section class="conversation-panel">
+            <div class="conversation-header"
+              ><div
+                ><span class="eyebrow small">THE COMMON ROOM</span
+                ><h2>At the table <span id="conversation-status"></span></h2></div
+              ><label class="research-toggle"
+                ><input type="checkbox" id="private-toggle" checked /><span
+                  class="switch-track"
+                ></span
+                ><span>Researcher view</span></label
+              ></div
+            >
+            <div class="feed-controls"
+              ><span class="tiny-label">Game timeline</span
+              ><select id="day-filter" aria-label="Filter by game day"
+                ><option value="all">All days</option></select
+              ></div
+            >
+            <div id="visible-day" class="visible-day" aria-label="Day and public message position">Conversation</div>
+            <div
+              id="feed"
+              class="feed"
+              aria-live="polite"
+              tabindex="0"
+              aria-label="Conversation transcript"
+            ></div>
+            <div class="feed-footer"
+              ><span id="current-action"></span
+              ><span>Observer only · agents cannot see this workspace</span></div
+            >
+          </section>
+          <aside class="inspector-panel" id="inspector"></aside>
+          <aside class="survey-inspector" id="survey-inspector" hidden>
+            <button class="text-button" id="close-surveys">Back to player details</button>
+            <section id="belief-workbench" class="belief-workbench" hidden aria-label="Surveys and analysis"></section>
+          </aside>
+        </section>
+        <section
+          id="study-layout"
+          class="study-layout"
+          hidden
+          aria-label="Conversation and research results"
+        >
+          <div id="study-chat" class="study-chat"></div>
+          <div id="study-results" class="study-results">
+            <section id="comparison" class="comparison" hidden></section>
+
+          </div>
+        </section>
+        <section id="recordings" class="recordings" hidden>
+          <h2>Recordings</h2>
+          <div class="recording-filters">
+            <label>Search<input id="recording-search" type="search" placeholder="Name, seed or game ID"></label>
+            <label>Outcome<select id="recording-outcome"><option value="all">All outcomes</option><option value="town">Town wins</option><option value="mafia">Mafia wins</option><option value="pending">In progress</option></select></label>
+            <label>Source<select id="recording-source"><option value="all">All sources</option><option value="live">Live models</option><option value="demo">Demo</option></select></label>
+          </div>
+          <div id="recording-results"></div>
+        </section>
+        <footer class="page-footer"
+          ><span>SOCIAL SIM ’27 · Social Lens</span
+          ><span>Self-reports are elicited declarations, not hidden model thinking.</span></footer
+        >
+      </main>
+    </div>
+    <dialog id="modal"><div id="modal-content"></div></dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </body>
+</html>

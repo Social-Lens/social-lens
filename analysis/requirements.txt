@@ -1,0 +1,9 @@
+# Core pipeline (build_dataset.py, run.py, report.py, all_metrics.py,
+# attribution.py, biases.py, seat_level.py, test_pipeline.py):
+#   Zero required third-party dependencies — runs on pure Python 3.9+ standard library.
+
+# Optional acceleration & exact paper RNG reproducibility (vectorized bootstrap):
+numpy>=1.24
+
+# Required only for publication figures (figures.py):
+matplotlib>=3.7

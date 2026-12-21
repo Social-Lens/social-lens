@@ -1,0 +1,44 @@
+{
+  "servers": [
+    {
+      "provider": "openai-direct",
+      "model": "o4-mini",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY",
+      "reasoningParameter": "reasoning_effort",
+      "reasoningLevel": "low",
+      "outputTokenParameter": "max_completion_tokens",
+      "maxOutputTokens": 16384,
+      "supportsTemperature": false,
+      "concurrency": 4,
+      "burst": 4,
+      "timeoutMs": 180000
+    },
+    {
+      "provider": "my-local-vllm",
+      "model": "my-org/custom-llm",
+      "baseUrl": "http://127.0.0.1:8000/v1",
+      "reasoningParameter": "chat_template_kwargs",
+      "reasoningLevel": "low",
+      "maxOutputTokens": 16384,
+      "temperature": 0.7,
+      "supportsTemperature": true,
+      "concurrency": 8,
+      "burst": 8,
+      "timeoutMs": 600000
+    },
+    {
+      "provider": "custom-gateway",
+      "model": "custom-model-v1",
+      "baseUrl": "https://api.example.com/v1",
+      "apiKeyEnv": "CUSTOM_GATEWAY_API_KEY",
+      "structuredOutput": false,
+      "maxOutputTokens": 8192,
+      "temperature": 0.7,
+      "supportsTemperature": true,
+      "concurrency": 4,
+      "burst": 4,
+      "timeoutMs": 180000
+    }
+  ]
+}

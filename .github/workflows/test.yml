@@ -1,0 +1,38 @@
+name: Offline tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run Go tests
+        working-directory: server
+        run: go test ./...
+      - name: Run experiment Node tests
+        run: npm --prefix experiment test
+      - name: Run analysis Python tests
+        run: python -m unittest discover -s analysis -p "test_*.py" -v
+      - name: Run scripts Python tests
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+      - name: Syntax-check Python code
+        run: python -m compileall -q analysis scripts
