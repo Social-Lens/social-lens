@@ -527,4 +527,4 @@ If you use Social Lens, the benchmark dataset, or the evaluation suite in your r
 
 ## Acknowledgments
 
-We thank Crusoe for providing the compute (one AMD Instinct MI350 node) used for some of the open-weight model experiments. The views and findings in this paper are solely those of the authors and do not necessarily reflect those of Crusoe.
+We thank Crusoe for providing the compute (one AMD Instinct™ MI355X - 8 GPU VM) used for some of the open-weight model experiments. The views and findings in this paper are solely those of the authors and do not necessarily reflect those of Crusoe.
