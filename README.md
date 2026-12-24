@@ -1,6 +1,6 @@
 # Social Lens
 
-**Project page:** [https://social-lens.github.io/](https://social-lens.github.io/) · **Dataset (Release 0.0.1):** [GitHub Releases](https://github.com/Social-Lens/social-lens/releases/tag/0.0.1)
+**Paper:** [arXiv:2612.38043](https://arxiv.org/abs/2612.38043) · **Project page:** [https://social-lens.github.io/](https://social-lens.github.io/) · **Dataset (Release 0.0.1):** [GitHub Releases](https://github.com/Social-Lens/social-lens/releases/tag/0.0.1)
 
 **Social Lens** is an open-source social deduction benchmark and replay environment for evaluating language models in mixed-model **Mafia** (default 9 players) and **Avalon** (default 5-player AvalonBench setup, configurable 5–10 players) games. Players converse through urgency-poll discussions with direct yielding, record private frozen-context belief surveys after every information event, and are scored across a three-level behavioral hierarchy covering outcome, individual social reasoning, and group dynamics.
 
@@ -515,13 +515,16 @@ If you use Social Lens, the benchmark dataset, or the evaluation suite in your r
 
 ```bibtex
 @inproceedings{patil2027sociallens,
-  title     = {Social Lens: Simulating and Benchmarking the Social Behavior
-               of Language Models in Social Deduction Games},
-  author    = {Patil, Rishabh and Sarode, Nitesh and Uplavikar, Pritish
-               and Chakrawar, Shubham},
-  booktitle = {Social Simulation with LLMs Workshop (Social Sim '27) at AAAI-27},
-  year      = {2027},
-  url       = {https://social-lens.github.io/}
+  title         = {Social Lens: Simulating and Benchmarking the Social Behavior
+                   of Language Models in Social Deduction Games},
+  author        = {Patil, Rishabh and Sarode, Nitesh and Uplavikar, Pritish
+                   and Chakrawar, Shubham},
+  booktitle     = {Social Simulation with LLMs Workshop (Social Sim '27) at AAAI-27},
+  year          = {2027},
+  eprint        = {2612.38043},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.MA},
+  url           = {https://arxiv.org/abs/2612.38043}
 }
 ```
 
