@@ -514,17 +514,14 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for writing guidelines, prompt versioni
 If you use Social Lens, the benchmark dataset, or the evaluation suite in your research, please cite:
 
 ```bibtex
-@inproceedings{patil2027sociallens,
-  title         = {Social Lens: Simulating and Benchmarking the Social Behavior
-                   of Language Models in Social Deduction Games},
-  author        = {Patil, Rishabh and Sarode, Nitesh and Uplavikar, Pritish
-                   and Chakrawar, Shubham},
-  booktitle     = {Social Simulation with LLMs Workshop (Social Sim '27) at AAAI-27},
-  year          = {2027},
-  eprint        = {2612.38043},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.MA},
-  url           = {https://arxiv.org/abs/2612.38043}
+@misc{patil2026sociallenssimulatingbenchmarking,
+      title={Social Lens: Simulating and Benchmarking the Social Behavior of Language Models in Social Deduction Games},
+      author={Rishabh Patil and Nitesh Sarode and Pritish Uplavikar and Shubham Chakrawar},
+      year={2026},
+      eprint={2612.38043},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.38043},
 }
 ```
 
